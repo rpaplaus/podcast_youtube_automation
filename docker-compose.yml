@@ -1,0 +1,17 @@
+version: "3.8"
+
+services:
+  podcast-auto:
+    build: .
+    container_name: podcast-auto
+    env_file:
+      - .env
+    volumes:
+      - ./input:/app/input
+      - ./outputs:/app/outputs
+      - ./configs:/app/configs
+    entrypoint: ["python", "-m", "app.main"]
+    command: ["--help"]
+    # Example usage:
+    # docker-compose run podcast-auto process "https://youtube.com/watch?v=xxx"
+    # docker-compose run podcast-auto process "/app/input/episode.mp3" --dry-run

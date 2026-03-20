@@ -1,0 +1,45 @@
+# ── Python ──
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ── Environment ──
+.env
+.venv/
+venv/
+env/
+
+# ── IDE ──
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ── Project ──
+input/
+outputs/
+*.wav
+*.mp3
+*.mp4
+*.m4a
+*.webm
+*.opus
+
+# ── Auth tokens ──
+*token*.json
+client_secret*.json
+
+# ── Logs ──
+*.log
+
+# ── Test ──
+.pytest_cache/
+.coverage
+htmlcov/

@@ -1,0 +1,70 @@
+# ──────────────────────────────────────────────
+# Podcast/YouTube Automation — Default Settings
+# ──────────────────────────────────────────────
+
+language: pt
+
+# Output formats
+outputs:
+  transcript:
+    - srt
+    - vtt
+    - json
+  notes: markdown
+  blog: markdown
+
+# Publishing destinations
+destinations:
+  youtube: true
+  wordpress: false
+  notion: true
+  notify_slack: true
+  notify_email: true
+
+# SEO configuration
+seo:
+  tone: "profissional, acessível"
+  target_keywords:
+    - "IA"
+    - "produtividade"
+    - "podcast"
+  num_title_options: 5
+  num_tags: 20
+  num_hashtags: 10
+
+# Translation
+translation:
+  enabled: false
+  to_en: false
+
+# Publishing schedule (ISO 8601, null for immediate)
+publish:
+  schedule: null
+  youtube_category: "22"  # People & Blogs
+  wordpress_status: "draft"
+
+# STT configuration
+stt:
+  method: api            # "api" or "local"
+  api_model: "whisper-1"       # whisper-1 = timestamps; gpt-4o-transcribe = higher accuracy, no timestamps
+  local_model: "large-v3"
+  language: null          # null = auto-detect
+
+# LLM configuration
+llm:
+  provider: openai        # "openai" or "anthropic"
+  model: "gpt-4o"
+  temperature: 0.3
+  max_tokens: 4096
+
+# Audio processing
+audio:
+  sample_rate: 16000
+  channels: 1             # mono
+  normalize_loudness: true
+  target_lufs: -16
+  keep_wav: false          # set true to keep WAV files in outputs
+
+# Name corrections dictionary (custom terms)
+# Example: "wrong_spelling": "correct_spelling"
+name_corrections: {}
